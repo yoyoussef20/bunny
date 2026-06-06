@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sib-Portal v2.0</title>
+    <style>
+        body { margin: 0; background: #050505; color: #00ff41; font-family: 'Courier New', monospace; height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .console { width: 85%; max-width: 700px; padding: 25px; border: 1px solid #00ff41; border-radius: 10px; background: rgba(0, 20, 0, 0.9); box-shadow: 0 0 15px rgba(0, 255, 65, 0.2); }
+        #output { height: 250px; overflow-y: auto; margin-bottom: 20px; border-bottom: 1px solid #003300; padding-bottom: 10px; line-height: 1.5; }
+        .input-area { display: flex; gap: 10px; align-items: center; }
+        input { background: transparent; border: none; color: #fff; width: 100%; outline: none; font-size: 1.1em; }
+        .prompt { color: #00ff41; }
+    </style>
+</head>
+<body>
+
+<div class="console">
+    <div id="output">SYSTEM: SIB_PORTAL v2.0 READY<br>COMMANDS: [motivation] [joke] [advice] [status]</div>
+    <div class="input-area">
+        <span class="prompt">Mybunny@sis:~$</span>
+        <input type="text" id="input" autofocus spellcheck="false" onkeydown="handle(event)">
+    </div>
+</div>
+
+<script>
+    const db = {
+        motivation: ["You're a powerhouse, sis!", "MIS genius in the making.", "The data doesn't lie: you're doing great.", "Don't stress, you're smarter than the problem.", "Keep crushing those queries!", "Your potential is infinite.", "Data analysis is hard, but you're harder.", "You're the GOAT of your cohort.", "Another day, another breakthrough.", "You handle complexity with grace.", "Your work ethic is inspiring.", "Don't let the bugs get you down.", "Success is just a function of your effort.", "You're doing better than you think.", "Keep pushing the boundaries.", "You are a master of logic.", "The MIS world needs minds like yours.", "You've got this handled.", "Stay sharp, stay focused.", "Your growth is exponential.", "You're setting the bar high.", "No error is too big to fix.", "Confidence looks good on you.", "You turn chaos into structure.", "Your vision is your greatest asset.", "Keep learning, keep winning.", "You're a natural-born analyst.", "Efficiency is your middle name.", "Your persistence is admirable.", "You're doing fantastic.", "Trust your instincts.", "The future is bright for you.", "You make it look easy.", "Great job, sis!", "Never doubt your capability.", "You're on the right track.", "Your dedication is paying off.", "Keep that energy up.", "You're a beacon of intelligence.", "Success suits you.", "You're creating your own path.", "Everything is coming together.", "You're a pro at this.", "Stay the course.", "You are unstoppable.", "Brilliance is your default.", "Keep smashing those KPIs.", "You're doing amazing.", "The hard work is worth it.", "You're a star!"],
+        joke: ["Why do programmers prefer dark mode? Light attracts bugs.", "I'd tell a joke about SQL, but it wouldn't be relational.", "Why did the data scientist break up? Lack of chemistry.", "You're the only person who makes Excel look like art.", "What is a computer's favorite snack? Microchips.", "Why was the computer cold? It left its Windows open.", "I'm not lazy, I'm just on energy-saving mode.", "Why don't scientists trust atoms? They make up everything.", "Data: The only thing you can't argue with.", "Why did the developer go broke? Used all his cache.", "My love for code is conditional.", "You're a human version of a perfect algorithm.", "Keep calm and query on.", "Why did the web developer walk out of the restaurant? No tables.", "I'm a syntax error in your otherwise perfect day.", "Why do nerds like nature? It has great UI.", "I'm not arguing, I'm just explaining why I'm right.", "Code like no one is debugging.", "Why did the function go to the party? For the arguments.", "You're the missing semicolon in my code.", "Data analytics: Because guessing is for amateurs.", "I have a joke about UDP, but you might not get it.", "Why did the router get a job? Needed more bandwidth.", "I love you, but not as much as I love Python.", "Why was the code so happy? It finally compiled.", "You're the 'Hello World' of my life.", "I'd explain my joke about data, but you'd have to analyze it.", "What’s a computer’s favorite beat? An algorithm.", "Why did the database go to the gym? For strong relations.", "You're proof that perfection exists.", "I'm just a bug looking for your solution.", "Why did the pixel cross the road? To get to the other side.", "I'm more than just a bit impressed by you.", "Why was the math book sad? Too many problems.", "Coding is 10% writing and 90% wondering why it works.", "You're my favorite human error.", "Keep it reel, database style.", "Why are you so good at this? It's binary.", "You’re a real piece of work.", "My jokes are like my code: often buggy.", "Don't let the stress compile.", "You're the definition of high performance.", "I'd write a joke about RAM, but I forgot it.", "Your brain is faster than my CPU.", "Why was the developer so tired? He worked late.", "Life is like an API, you just need the right keys.", "You're the best part of the sprint.", "Why did the byte get a promotion? It was good.", "You're the exception to the rule.", "Keep smiling!"],
+        advice: ["Drink water, your brain needs it.", "Take a 5-minute screen break.", "Perfect is the enemy of done.", "Don't forget to stretch.", "Back up your data, seriously.", "Focus on one task at a time.", "Sleep is the best performance enhancer.", "It's okay to not be perfect.", "Breathe. You're doing fine.", "Eat something healthy today.", "Check your posture.", "Don't let others define your worth.", "You need a snack, get one.", "Take deep breaths.", "Turn off your notifications.", "Take a walk outside.", "Your health > your deadlines.", "Don't skip breakfast.", "Listen to your favorite song.", "Write things down.", "Prioritize yourself.", "You deserve a break.", "Clear your desk, clear your mind.", "Practice mindfulness.", "Don't rush the process.", "Consistency beats intensity.", "Small steps lead to big results.", "Ask for help if needed.", "Your mental health is a priority.", "Disconnect to reconnect.", "Learn to say 'no'.", "Take it one day at a time.", "You are doing your best.", "Be kind to yourself.", "Trust the timing of your life.", "Don't worry about the small stuff.", "Keep learning.", "Stay hydrated.", "Move your body.", "Keep a positive mindset.", "Your effort is enough.", "Don't compare your behind-the-scenes to others' highlights.", "Focus on what you can control.", "Forgive yourself.", "Stay organized.", "Take a break from social media.", "Rest is productive.", "You're stronger than you think.", "Stay grateful.", "Keep going."],
+        status: ["Connection Status: Sisterly support at 100%.", "System check: Brotherly bond functioning optimally.", "Status: Ready to support your next MIS breakthrough.", "All systems go. You're crushing it!", "Status: Optimal. Level: Champion.", "Friendship metrics at peak efficiency.", "Status: Waiting for your next query.", "Running smooth. Everything is good.", "Brother-Sister protocol engaged.", "Data integrity: Excellent.", "Status: Always here for you.", "Everything is operating within normal parameters.", "Support system active.", "Status: You're doing amazing.", "System efficiency: 100%.", "Status: Ready to listen.", "Friendship status: Unbreakable.", "Status: Focused on your success.", "All systems humming along.", "Status: Solid bond detected.", "Ready for anything.", "Status: Totally supportive.", "Friendship link established and stable.", "Status: Everything looks great.", "All protocols green.", "Status: High-performance mode.", "Everything is under control.", "Support status: Active.", "Friendship status: Premium level.", "Running in perfect sync.", "Status: Always on your side.", "All systems stable.", "Status: Confirmed, you're doing great.", "Connection: Strong.", "Status: Your biggest fan.", "Operational status: Perfect.", "Friendship level: Maximum.", "Status: We're in this together.", "Everything is functioning well.", "System status: Optimistic.", "Support status: Permanent.", "Everything is A-OK.", "Status: Ready for your next move.", "Confidence levels: High.", "Status: Brother mode fully active.", "All clear.", "Status: Proud of you.", "Operational: Seamless.", "Status: Staying strong.", "Always ready."]
+    };
+
+    function handle(e) {
+        if(e.key === 'Enter') {
+            const rawInput = input.value;
+            const cmd = rawInput.trim().toLowerCase(); 
+            const output = document.getElementById('output');
+            
+            output.innerHTML += `<br><span class="prompt">Mybunny@sis:~$</span> ${rawInput}`;
+            
+            if (db[cmd]) {
+                const list = db[cmd];
+                const msg = list[Math.floor(Math.random() * list.length)];
+                output.innerHTML += `<br>SYSTEM: ${msg}`;
+            } else {
+                output.innerHTML += `<br>SYSTEM: Error - '${cmd}' not found. Try 'motivation', 'joke', 'advice', or 'status'.`;
+            }
+            
+            input.value = '';
+            output.scrollTop = output.scrollHeight;
+        }
+    }
+</script>
+</body>
+</html>
